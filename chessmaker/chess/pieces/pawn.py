@@ -24,14 +24,11 @@ class BeforePromotionEvent(AfterPromotionEvent):
 
 @event_publisher(BeforePromotionEvent, AfterPromotionEvent)
 class Pawn(Piece):
+    name = "Pawn"
+
     class Direction(Enum):
         UP = -1
         DOWN = 1
-
-    @classmethod
-    @property
-    def name(cls):
-        return "Pawn"
 
     def __init__(
             self,
@@ -60,7 +57,7 @@ class Pawn(Piece):
         if self._moved_turns_ago != -1:
             self._moved_turns_ago += 1
 
-    def _get_move_options(self) -> Iterable[MoveOption]:
+    def _get_pawn_move_options(self) -> Iterable[MoveOption]:
         move_options = []
         non_capture_reach = 2 if self._moved_turns_ago == -1 else 1
         non_capture_positions = list(iterate_until_blocked(self, (0, self._direction.value)))[:non_capture_reach]
@@ -91,6 +88,11 @@ class Pawn(Piece):
             elif position_piece.player == self.player:
                 continue
             move_options.append(MoveOption(position, captures={position}))
+
+        return move_options
+
+    def _get_move_options(self) -> Iterable[MoveOption]:
+        move_options = list(self._get_pawn_move_options())
 
         for move_option in list(move_options):
             position = move_option.position

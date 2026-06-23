@@ -102,11 +102,7 @@ class Piece(Cloneable, EventPublisher):
             raise Exception("Piece is not on the board yet")
         return self._board
 
-    @classmethod
-    @property
-    @abstractmethod
-    def name(cls):
-        raise NotImplementedError
+    name: str
 
     @abstractmethod
     def _get_move_options(self) -> Iterable[MoveOption]:

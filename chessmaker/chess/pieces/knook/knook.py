@@ -9,10 +9,7 @@ from chessmaker.chess.piece_utils import filter_uncapturable_positions, is_in_bo
 
 
 class Knook(Piece):
-    @classmethod
-    @property
-    def name(cls):
-        return "Knook"
+    name = "Knook"
 
     def _get_move_options(self) -> Iterable[MoveOption]:
         positions = [self.position.offset(*offset) for offset in knight.MOVE_OFFSETS]

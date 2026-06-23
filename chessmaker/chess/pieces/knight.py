@@ -9,10 +9,7 @@ MOVE_OFFSETS = [(1, 2), (2, 1), (2, -1), (1, -2), (-1, -2), (-2, -1), (-2, 1), (
 
 
 class Knight(Piece):
-    @classmethod
-    @property
-    def name(cls):
-        return "Knight"
+    name = "Knight"
 
     def _get_move_options(self) -> Iterable[MoveOption]:
         positions = [self.position.offset(*offset) for offset in MOVE_OFFSETS]

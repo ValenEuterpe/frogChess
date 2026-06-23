@@ -7,10 +7,7 @@ from chessmaker.chess.piece_utils import get_diagonals_until_blocked, filter_unc
 
 
 class Bishop(Piece):
-    @classmethod
-    @property
-    def name(cls):
-        return "Bishop"
+    name = "Bishop"
 
     def _get_move_options(self) -> Iterable[MoveOption]:
         positions = filter_uncapturable_positions(self, get_diagonals_until_blocked(self))

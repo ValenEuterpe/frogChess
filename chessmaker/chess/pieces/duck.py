@@ -11,10 +11,7 @@ class Duck(Piece):
         super().__init__(player)
         self.movable = movable
 
-    @classmethod
-    @property
-    def name(cls):
-        return "Duck"
+    name = "Duck"
 
     def on_join_board(self):
         self.board.subscribe(BeforeGetMoveOptionsEvent, self._on_before_get_move_options, EventPriority.HIGH)

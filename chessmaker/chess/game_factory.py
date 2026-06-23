@@ -14,6 +14,7 @@ from chessmaker.chess.pieces.king import King
 from chessmaker.chess.pieces.knight import Knight
 from chessmaker.chess.pieces.knook.knookable_knight import KnookableKnight
 from chessmaker.chess.pieces.knook.knookable_rook import KnookableRook
+from chessmaker.chess.pieces.mimic_pawn import MimicPawn
 from chessmaker.chess.pieces.pawn import Pawn
 from chessmaker.chess.pieces.queen import Queen
 from chessmaker.chess.pieces.rook import Rook
@@ -41,6 +42,7 @@ def create_game(
         double_check_to_win: bool = False,
         capture_all_pieces_to_win: bool = False,
         duck_chess: bool = False,
+        mimic_pawn: bool = False,
 ):
     _knight = Knight
     _rook = Rook
@@ -61,6 +63,11 @@ def create_game(
         return [Square() for _ in range(length)]
 
     def _pawn(player: Player):
+        if mimic_pawn:
+            if player == white:
+                return MimicPawn(white, Pawn.Direction.UP)
+            elif player == black:
+                return MimicPawn(black, Pawn.Direction.DOWN)
         if player == white:
             return Pawn(white, Pawn.Direction.UP, promotions=[Bishop, _rook, Queen, _knight])
         elif player == black:

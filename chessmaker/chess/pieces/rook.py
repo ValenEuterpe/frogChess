@@ -14,10 +14,7 @@ class Rook(Piece):
         self.moved = moved
         self.subscribe(AfterMoveEvent, self._on_after_move, EventPriority.VERY_HIGH)
 
-    @classmethod
-    @property
-    def name(cls):
-        return "Rook"
+    name = "Rook"
 
     def _get_move_options(self) -> Iterable[MoveOption]:
         positions = filter_uncapturable_positions(self, get_straight_until_blocked(self))

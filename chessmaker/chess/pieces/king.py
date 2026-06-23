@@ -48,10 +48,7 @@ class King(Piece):
         self._castling_directions = castling_directions
         self.subscribe(BeforeMoveEvent, self._on_before_move, EventPriority.VERY_HIGH)
 
-    @classmethod
-    @property
-    def name(cls):
-        return "King"
+    name = "King"
 
     def on_join_board(self):
         super().on_join_board()

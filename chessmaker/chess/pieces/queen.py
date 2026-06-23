@@ -8,10 +8,7 @@ from chessmaker.chess.piece_utils import filter_uncapturable_positions, get_stra
 
 
 class Queen(Piece):
-    @classmethod
-    @property
-    def name(cls):
-        return "Queen"
+    name = "Queen"
 
     def _get_move_options(self) -> Iterable[MoveOption]:
         positions = filter_uncapturable_positions(self, chain(
