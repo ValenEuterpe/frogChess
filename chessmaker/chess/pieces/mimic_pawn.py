@@ -6,7 +6,11 @@ from chessmaker.chess.pieces.pawn import Pawn
 
 
 class MimicPawn(Pawn):
-    name = "Pawn"
+    @property
+    def name(self):
+        if self._borrowed_type is not None and not issubclass(self._borrowed_type, Pawn):
+            return self._borrowed_type.name
+        return "Pawn"
 
     def __init__(
             self,
