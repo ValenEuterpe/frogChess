@@ -24,6 +24,7 @@ class MimicPawn(Pawn):
         super().__init__(player, direction, promotions, moved_turns_ago, last_position)
         self._borrowed_type = borrowed_type
         self._pending_capture_type = None
+        self._was_borrowed = False
 
     def _get_move_options(self) -> Iterable[MoveOption]:
         if self._borrowed_type is not None:
@@ -44,22 +45,34 @@ class MimicPawn(Pawn):
         finally:
             square._piece = original
 
+    def _effective_type(self, piece) -> Type:
+        if (isinstance(piece, MimicPawn)
+                and piece._borrowed_type is not None
+                and not issubclass(piece._borrowed_type, Pawn)):
+            return piece._borrowed_type
+        return type(piece)
+
     def _on_before_move(self, event: BeforeMoveEvent):
         super()._on_before_move(event)
+        self._was_borrowed = self._borrowed_type is not None
         self._pending_capture_type = None
-        for capture_position in event.move_option.captures:
-            captured = self.board[capture_position].piece
-            if captured is not None:
-                self._pending_capture_type = type(captured)
-                break
+        if not self._was_borrowed:
+            for capture_position in event.move_option.captures:
+                captured = self.board[capture_position].piece
+                if captured is not None:
+                    self._pending_capture_type = self._effective_type(captured)
+                    break
 
     def _on_after_move(self, event: AfterMoveEvent):
         super()._on_after_move(event)
-        if self._pending_capture_type is not None:
+        if self._was_borrowed:
+            self._borrowed_type = None
+        elif self._pending_capture_type is not None:
             self._borrowed_type = self._pending_capture_type
         else:
             self._borrowed_type = None
         self._pending_capture_type = None
+        self._was_borrowed = False
 
     def clone(self):
         return MimicPawn(
