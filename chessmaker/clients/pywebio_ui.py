@@ -439,10 +439,11 @@ def start_pywebio_chess_server(
 
         new_game(game_factory, form_result["options"], form_result["mode"], piece_urls)
 
-    start_server(main, port=port, remote_access=remote_access, debug=debug)
+    start_server(main, port=port, host="0.0.0.0", remote_access=remote_access, debug=debug)
 
 
 if __name__ == "__main__":
+    import os
     start_pywebio_chess_server(
         create_game,
         supported_options=["chess960", "knooks", "forced_en_passant", "knight_boosting", "omnipotent_f6_pawn",
@@ -454,5 +455,5 @@ if __name__ == "__main__":
                        "Knook": ["https://i.imgur.com/UiWcdEb.png", "https://i.imgur.com/g7xTVts.png"],
                        "Duck": ["https://i.imgur.com/ZZ2WSUq.png", "https://i.imgur.com/ZZ2WSUq.png"]
                    },
-        port=8080
+        port=int(os.environ.get("PORT", 8080))
     )
