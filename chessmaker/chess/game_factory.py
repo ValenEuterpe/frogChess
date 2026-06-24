@@ -20,7 +20,7 @@ from chessmaker.chess.pieces.queen import Queen
 from chessmaker.chess.pieces.rook import Rook
 from chessmaker.chess.results import stalemate, Repetition, NoCapturesOrPawnMoves, checkmate, no_kings
 from chessmaker.chess.rules import ForcedEnPassant, KnightBoosting, OmnipotentF6Pawn, SiberianSwipe, IlVaticano, \
-    BetaDecay, KingCantMoveToC2, LaBastarda, DuckChess
+    BetaDecay, KingCantMoveToC2, LaBastarda, DuckChess, FriendlyFire
 
 
 class A:
@@ -42,7 +42,7 @@ def create_game(
         double_check_to_win: bool = False,
         capture_all_pieces_to_win: bool = False,
         duck_chess: bool = False,
-        mimic_pawn: bool = False,
+        frog_chess: bool = False,
 ):
     _knight = Knight
     _rook = Rook
@@ -63,7 +63,7 @@ def create_game(
         return [Square() for _ in range(length)]
 
     def _pawn(player: Player):
-        if mimic_pawn:
+        if frog_chess:
             if player == white:
                 return MimicPawn(white, Pawn.Direction.UP)
             elif player == black:
@@ -111,6 +111,7 @@ def create_game(
         (la_bastarda, LaBastarda(pawn=_pawn)),
         (beta_decay, BetaDecay([_rook, Bishop, _pawn])),
         (duck_chess, DuckChess()),
+        (frog_chess, FriendlyFire()),
     ]:
         if enabled:
             rules.append(rule)

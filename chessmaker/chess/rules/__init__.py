@@ -7,3 +7,4 @@ from .siberian_swipe import SiberianSwipe
 from .king_cant_move_to_c2 import KingCantMoveToC2
 from .la_bastarda import LaBastarda
 from .duck_chess import DuckChess
+from .friendly_fire import FriendlyFire

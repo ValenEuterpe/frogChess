@@ -448,7 +448,7 @@ if __name__ == "__main__":
         supported_options=["chess960", "knooks", "forced_en_passant", "knight_boosting", "omnipotent_f6_pawn",
                            "siberian_swipe", "il_vaticano", "beta_decay", "la_bastarda", "king_cant_move_to_c2",
                            "vertical_castling", "double_check_to_win", "capture_all_pieces_to_win", "duck_chess",
-                           "mimic_pawn"],
+                           "frog_chess"],
         piece_urls=PIECE_URLS |
                    {
                        "Knook": ["https://i.imgur.com/UiWcdEb.png", "https://i.imgur.com/g7xTVts.png"],

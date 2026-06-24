@@ -21,7 +21,7 @@ def move(board, x, y, tx, ty):
 
 
 def main():
-    game = create_game(mimic_pawn=True)
+    game = create_game(frog_chess=True)
     board = game.board
 
     # Sanity: all pawns are MimicPawn

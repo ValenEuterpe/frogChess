@@ -59,7 +59,7 @@ class MimicPawn(Pawn):
         if not self._was_borrowed:
             for capture_position in event.move_option.captures:
                 captured = self.board[capture_position].piece
-                if captured is not None:
+                if captured is not None and captured.player != self.player:
                     self._pending_capture_type = self._effective_type(captured)
                     break
 
